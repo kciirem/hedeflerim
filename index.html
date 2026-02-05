@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hedeflerim</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+</head>
+
+<body>
+  <div class="container">
+    <h1>BUGÜNKİ HEDEFİN</h1>
+
+    <button id="temaBtn">🌙 Koyu Mod</button>
+
+    <input type="text" id="hedefInput" placeholder="Bugünkü hedefin">
+    <button id="ekleBtn">Tıkla</button>
+
+    <p>
+      Toplam: <span id="toplam">0</span>
+      Tamamlanan: <span id="tamamlanan">0</span>
+    </p>
+
+    <ul id="liste"></ul>
+
+    <h3>Tamamlananlar</h3>
+    <ul id="tamamlananListe"></ul>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .register("/service-worker.js")
+        .then(() => console.log("✅ Service Worker aktif"))
+        .catch(err => console.log("❌ Service Worker hata", err));
+    }
+  </script>
+</body>
+</html>
