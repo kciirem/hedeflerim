@@ -2,7 +2,7 @@ self.addEventListener("install", event => {
   console.log("✅ Service Worker yüklendi");
 
   event.waitUntil(
-    caches.open("hedef-app-v1").then(cache => {
+    caches.open("hedef-app-v2").then(cache => {
       return cache.addAll([
         "/",
         "/index.html",
@@ -23,3 +23,4 @@ self.addEventListener("fetch", event => {
     })
   );
 });
+
